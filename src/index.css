@@ -1,3 +1,6 @@
+@import './tokens-marca.css';
+@import './ux-base/tokens.css';
+@import './ux-base/ux-base.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

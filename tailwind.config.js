@@ -4,9 +4,19 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // C4 · familias y escala tipográfica desde los tokens (src/ux-base/tokens.css)
       fontFamily: {
-        sans: ["'Inter'", "'system-ui'", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        sans: ['var(--font-texto)'],
+        mono: ['var(--font-cifra)'],
+        display: ['var(--font-texto)'],
+      },
+      fontSize: {
+        heroe: ['var(--fs-heroe)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        titulo: ['var(--fs-titulo)', { lineHeight: '1.2' }],
+        subtitulo: ['var(--fs-subtitulo)', { lineHeight: '1.3' }],
+        texto: ['var(--fs-texto)', { lineHeight: '1.5' }],
+        'etiqueta-fuerte': ['var(--fs-etiqueta-fuerte)', { lineHeight: '1.45' }],
+        etiqueta: ['var(--fs-etiqueta)', { lineHeight: '1.4' }],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,15 +62,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        success: { DEFAULT: "#059669", light: "#d1fae5" },
-        warning: { DEFAULT: "#d97706", light: "#fef3c7" },
-        error: { DEFAULT: "#dc2626", light: "#fee2e2" },
-        info: { DEFAULT: "#2563eb", light: "#dbeafe" },
+        success: { DEFAULT: "rgb(var(--c-success) / <alpha-value>)", light: "rgb(var(--c-success-light) / <alpha-value>)" },
+        warning: { DEFAULT: "rgb(var(--c-warning) / <alpha-value>)", light: "rgb(var(--c-warning-light) / <alpha-value>)" },
+        error: { DEFAULT: "rgb(var(--c-error) / <alpha-value>)", light: "rgb(var(--c-error-light) / <alpha-value>)" },
+        info: { DEFAULT: "rgb(var(--c-info) / <alpha-value>)", light: "rgb(var(--c-info-light) / <alpha-value>)" },
         profamilia: {
-          purple: { DEFAULT: "#7c3aed", light: "#ede9fe" },
-          teal: { DEFAULT: "#0d9488", light: "#ccfbf1" },
-          rose: { DEFAULT: "#e11d48", light: "#ffe4e6" },
-          amber: { DEFAULT: "#f59e0b", light: "#fef3c7" },
+          purple: { DEFAULT: "rgb(var(--c-purple) / <alpha-value>)", light: "rgb(var(--c-purple-light) / <alpha-value>)" },
+          teal: { DEFAULT: "rgb(var(--c-teal) / <alpha-value>)", light: "rgb(var(--c-teal-light) / <alpha-value>)" },
+          rose: { DEFAULT: "rgb(var(--c-rose) / <alpha-value>)", light: "rgb(var(--c-rose-light) / <alpha-value>)" },
+          amber: { DEFAULT: "rgb(var(--c-amber) / <alpha-value>)", light: "rgb(var(--c-amber-light) / <alpha-value>)" },
         },
       },
       borderRadius: {

@@ -1,0 +1,36 @@
+/* Tokens de marca de esta simulación (C5). Valores tomados tal cual de tailwind.config y del modo Visión.
+   Canales RGB sin coma para que Tailwind aplique opacidad: rgb(var(--c-…) / 0.5). */
+:root {
+  --c-success: 5 150 105; /* #059669 */
+  --c-success-light: 209 250 229; /* #D1FAE5 */
+  --c-warning: 217 119 6; /* #D97706 */
+  --c-warning-light: 254 243 199; /* #FEF3C7 */
+  --c-error: 220 38 38; /* #DC2626 */
+  --c-error-light: 254 226 226; /* #FEE2E2 */
+  --c-info: 37 99 235; /* #2563EB */
+  --c-info-light: 219 234 254; /* #DBEAFE */
+  --c-purple: 124 58 237; /* #7C3AED */
+  --c-purple-light: 237 233 254; /* #EDE9FE */
+  --c-teal: 13 148 136; /* #0D9488 */
+  --c-teal-light: 204 251 241; /* #CCFBF1 */
+  --c-rose: 225 29 72; /* #E11D48 */
+  --c-rose-light: 255 228 230; /* #FFE4E6 */
+  --c-amber: 245 158 11; /* #F59E0B */
+  --c-amber-light: 254 243 199; /* #FEF3C7 */
+
+  /* Papeles semánticos que usa ux-base/tokens.css */
+  --marca-font-texto: 'Inter', system-ui, sans-serif;
+  --marca-humano: var(--c-teal);
+  --marca-asistido: var(--c-amber);
+  --marca-asistido-texto: var(--c-warning);
+  --marca-automatico: var(--c-success);
+  --marca-escena: 15 23 42;
+  --marca-foco: var(--c-amber);
+  --marca-foco-suave: var(--c-amber-light);
+  --marca-alerta: var(--c-error);
+  --marca-fondo: 248 250 252;
+  --marca-tinta: 15 23 42;
+  --marca-tinta-suave: 100 116 139;
+  --marca-linea: 226 232 240;
+  --marca-linea-suave: 241 245 249;
+}
