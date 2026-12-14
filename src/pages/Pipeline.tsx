@@ -62,14 +62,14 @@ export default function Pipeline() {
               <span className={`badge-compact ${ESTADO_COLORS[estado]}`}>
                 {ESTADO_LABELS[estado]}
               </span>
-              <span className="font-mono-jetbrains text-slate-500">{count}</span>
+              <span className="cifra text-slate-500">{count}</span>
             </button>
           );
         })}
       </div>
 
       {/* Pipeline Columns */}
-      <div className={`grid gap-3 ${filterExpand ? "grid-cols-1" : "grid-cols-8"}`}>
+      <div className={`grid gap-3 ${filterExpand ? "grid-cols-1" : "grid-cols-4"}`}>
         {filtered.map((estado) => {
           const casos = casosPorEstado[estado] || [];
           return (
@@ -83,7 +83,7 @@ export default function Pipeline() {
                 <span className="text-etiqueta font-semibold uppercase tracking-wider text-slate-400">
                   {ESTADO_LABELS[estado]}
                 </span>
-                <span className="text-etiqueta font-mono-jetbrains text-slate-400">{casos.length}</span>
+                <span className="text-etiqueta cifra text-slate-400">{casos.length}</span>
               </div>
 
               <div className={`space-y-2 ${filterExpand ? "grid grid-cols-4 gap-2" : ""}`}>
@@ -97,7 +97,7 @@ export default function Pipeline() {
                   >
                     <CardContent className="p-3 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-jetbrains text-etiqueta font-semibold text-teal-700">
+                        <span className="cifra text-etiqueta font-semibold text-teal-700">
                           {caso.numeroCaso}
                         </span>
                         <Badge variant="outline" className="text-etiqueta">
@@ -135,6 +135,8 @@ export default function Pipeline() {
                               size="sm"
                               className="h-6 text-etiqueta text-slate-500 hover:text-slate-700"
                               onClick={(e) => { e.stopPropagation(); }}
+                              aria-label="Retroceder el caso"
+                              title="Retroceder el caso"
                             >
                               <ArrowLeft className="h-3 w-3" />
                             </Button>
@@ -158,6 +160,8 @@ export default function Pipeline() {
                               e.stopPropagation();
                               rejectCaso(caso.id);
                             }}
+                            aria-label="Rechazar el caso"
+                            title="Rechazar el caso"
                           >
                             <XCircle className="h-3 w-3" />
                           </Button>
@@ -166,7 +170,7 @@ export default function Pipeline() {
 
                       {caso.estado === "cierre" && caso.csat !== null && (
                         <div className="pt-1 border-t border-slate-100">
-                          <span className={`text-etiqueta font-mono-jetbrains ${caso.csat >= 4.2 ? "text-emerald-600" : "text-amber-600"}`}>
+                          <span className={`text-etiqueta cifra ${caso.csat >= 4.2 ? "text-emerald-600" : "text-amber-600"}`}>
                             CSAT: {caso.csat.toFixed(1)}
                           </span>
                         </div>

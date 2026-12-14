@@ -68,7 +68,7 @@ export default function ProcessTour({ open, onClose }: { open: boolean; onClose:
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && handleClose()}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-lg" aria-modal="true" data-ux-pantalla-completa>
         <DialogHeader>
           <DialogTitle className="text-center text-lg">
             El Viaje de la Teleorientación Comunitaria

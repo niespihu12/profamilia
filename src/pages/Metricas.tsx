@@ -9,6 +9,7 @@ import {
 import { ESTADO_LABELS, ESTADOS_ORDEN, CLASIFICACION_LABELS, type ClasificacionResult, type Territorio } from "@/types/caso";
 import { formatTime, formatCO } from "@/lib/utils";
 import { TrendingUp, Clock, AlertTriangle, FileCheck, Download } from "lucide-react";
+import { MontajeEscena } from "@/ux-base/vista";
 import { Button } from "@/components/ui/button";
 
 const COLORS = ["#0d9488", "#7c3aed", "#f59e0b", "#e11d48", "#2563eb", "#0891b2", "#059669", "#d97706"];
@@ -80,6 +81,9 @@ export default function Metricas() {
         </Button>
       </motion.div>
 
+      {/* C11 · punto de montaje de la escena (oculto salvo ?escena=1) */}
+      <MontajeEscena />
+
       {/* KPI cards */}
       <div className="grid grid-cols-4 gap-3">
         {[
@@ -98,7 +102,7 @@ export default function Metricas() {
                     <Icon className={`h-3.5 w-3.5 ${card.color}`} />
                   </div>
                 </div>
-                <p className="text-titulo font-bold font-mono-jetbrains text-slate-800">{card.value}</p>
+                <p className="text-titulo font-bold cifra text-slate-800">{card.value}</p>
               </CardContent>
             </Card>
           );
@@ -141,7 +145,7 @@ export default function Metricas() {
               <BarChart data={territorioData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 13 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={70} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={100} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#0d9488" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -157,7 +161,7 @@ export default function Metricas() {
               <BarChart data={tipologiaData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 13 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={120} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={160} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#7c3aed" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -186,7 +190,7 @@ export default function Metricas() {
                         style={{ width: `${(avg / 5) * 100}%` }}
                       />
                     </div>
-                    <span className="text-etiqueta font-mono-jetbrains font-medium text-slate-600 w-8 text-right">
+                    <span className="text-etiqueta cifra font-medium text-slate-600 w-8 text-right">
                       {avg > 0 ? avg.toFixed(1) : "—"}
                     </span>
                   </div>
