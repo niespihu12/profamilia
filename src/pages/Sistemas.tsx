@@ -122,8 +122,8 @@ export default function Sistemas() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-xl font-bold text-slate-800">Sistemas</h1>
-          <p className="text-sm text-slate-500">Monitoreo de la infraestructura tecnológica de Teleconecta</p>
+          <h1 className="text-subtitulo font-bold text-slate-800">Sistemas</h1>
+          <p className="text-etiqueta-fuerte text-slate-500">Monitoreo de la infraestructura tecnológica de Teleconecta</p>
         </div>
         <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200">
           7/7 sistemas operativos
@@ -133,7 +133,7 @@ export default function Sistemas() {
       <Tabs value={selectedTab} onValueChange={setSelectedTab}>
         <TabsList className="w-full justify-start overflow-x-auto">
           {SYSTEMS.map((sys) => (
-            <TabsTrigger key={sys.id} value={sys.id} className="text-xs">
+            <TabsTrigger key={sys.id} value={sys.id} className="text-etiqueta">
               {sys.name.split(" ")[0]}
             </TabsTrigger>
           ))}
@@ -149,8 +149,8 @@ export default function Sistemas() {
                       {sys.icon}
                     </div>
                     <div>
-                      <CardTitle className="text-base">{sys.name}</CardTitle>
-                      <p className="text-xs text-slate-500">{sys.descripcion}</p>
+                      <CardTitle className="text-texto">{sys.name}</CardTitle>
+                      <p className="text-etiqueta text-slate-500">{sys.descripcion}</p>
                     </div>
                     <div className="ml-auto flex items-center gap-2">
                       <span className={`badge-compact ${statusColor(sys.status)}`}>
@@ -163,38 +163,38 @@ export default function Sistemas() {
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 mb-4">
                     <div className="rounded-lg bg-slate-50 p-3">
-                      <p className="text-[10px] text-slate-400 uppercase">Latencia</p>
-                      <p className="text-lg font-bold font-mono-jetbrains text-slate-700">{sys.latencia}ms</p>
+                      <p className="text-etiqueta text-slate-400 uppercase">Latencia</p>
+                      <p className="text-subtitulo font-bold font-mono-jetbrains text-slate-700">{sys.latencia}ms</p>
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3">
-                      <p className="text-[10px] text-slate-400 uppercase">Uptime</p>
-                      <p className="text-lg font-bold font-mono-jetbrains text-emerald-600">{sys.uptime}</p>
+                      <p className="text-etiqueta text-slate-400 uppercase">Uptime</p>
+                      <p className="text-subtitulo font-bold font-mono-jetbrains text-emerald-600">{sys.uptime}</p>
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3">
-                      <p className="text-[10px] text-slate-400 uppercase">Métrica</p>
-                      <p className="text-sm font-bold font-mono-jetbrains text-teal-600">{sys.metrica}</p>
+                      <p className="text-etiqueta text-slate-400 uppercase">Métrica</p>
+                      <p className="text-etiqueta-fuerte font-bold font-mono-jetbrains text-teal-600">{sys.metrica}</p>
                     </div>
                   </div>
 
                   {/* Simulated metrics */}
                   <div className="border-t border-slate-100 pt-4">
-                    <h4 className="text-xs font-medium text-slate-500 mb-2">Métricas de operación</h4>
+                    <h4 className="text-etiqueta font-medium text-slate-500 mb-2">Métricas de operación</h4>
                     <div className="grid grid-cols-4 gap-3">
                       <div className="text-center">
-                        <p className="text-lg font-bold font-mono-jetbrains text-slate-700">{kpis.total}</p>
-                        <p className="text-[10px] text-slate-400">Casos totales</p>
+                        <p className="text-subtitulo font-bold font-mono-jetbrains text-slate-700">{kpis.total}</p>
+                        <p className="text-etiqueta text-slate-400">Casos totales</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-lg font-bold font-mono-jetbrains text-teal-600">{kpis.atencion_ia}</p>
-                        <p className="text-[10px] text-slate-400">Atención IA</p>
+                        <p className="text-subtitulo font-bold font-mono-jetbrains text-teal-600">{kpis.atencion_ia}</p>
+                        <p className="text-etiqueta text-slate-400">Atención IA</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-lg font-bold font-mono-jetbrains text-amber-600">{kpis.escalamiento_humano}</p>
-                        <p className="text-[10px] text-slate-400">Escalados</p>
+                        <p className="text-subtitulo font-bold font-mono-jetbrains text-amber-600">{kpis.escalamiento_humano}</p>
+                        <p className="text-etiqueta text-slate-400">Escalados</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-lg font-bold font-mono-jetbrains text-emerald-600">{kpis.cierre}</p>
-                        <p className="text-[10px] text-slate-400">Cerrados</p>
+                        <p className="text-subtitulo font-bold font-mono-jetbrains text-emerald-600">{kpis.cierre}</p>
+                        <p className="text-etiqueta text-slate-400">Cerrados</p>
                       </div>
                     </div>
                   </div>
@@ -202,15 +202,15 @@ export default function Sistemas() {
               </Card>
 
               <Card>
-                <CardHeader><CardTitle className="text-sm">Conexiones</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="text-etiqueta-fuerte">Conexiones</CardTitle></CardHeader>
                 <CardContent className="space-y-3">
                   {SYSTEMS.filter((s) => s.name !== sys.name).map((s) => (
                     <div key={s.name} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
                       <div className="flex items-center gap-2">
                         <div className={`h-2 w-2 rounded-full ${s.status === "online" ? "bg-emerald-500" : s.status === "degraded" ? "bg-amber-500" : "bg-red-500"}`} />
-                        <span className="text-xs text-slate-600">{s.name}</span>
+                        <span className="text-etiqueta text-slate-600">{s.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono-jetbrains text-slate-400">{s.latencia}ms</span>
+                      <span className="text-etiqueta font-mono-jetbrains text-slate-400">{s.latencia}ms</span>
                     </div>
                   ))}
                 </CardContent>

@@ -71,10 +71,10 @@ export default function Metricas() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-xl font-bold text-slate-800">Métricas y Analítica</h1>
-          <p className="text-sm text-slate-500">Observabilidad del proceso de teleorientación</p>
+          <h1 className="text-subtitulo font-bold text-slate-800">Métricas y Analítica</h1>
+          <p className="text-etiqueta-fuerte text-slate-500">Observabilidad del proceso de teleorientación</p>
         </div>
-        <Button variant="outline" size="sm" className="text-xs">
+        <Button variant="outline" size="sm" className="text-etiqueta">
           <Download className="h-3.5 w-3.5 mr-1" />
           Exportar CSV
         </Button>
@@ -93,12 +93,12 @@ export default function Metricas() {
             <Card key={card.label}>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] text-slate-500">{card.label}</span>
+                  <span className="text-etiqueta text-slate-500">{card.label}</span>
                   <div className={`flex h-7 w-7 items-center justify-center rounded-md ${card.bg}`}>
                     <Icon className={`h-3.5 w-3.5 ${card.color}`} />
                   </div>
                 </div>
-                <p className="text-2xl font-bold font-mono-jetbrains text-slate-800">{card.value}</p>
+                <p className="text-titulo font-bold font-mono-jetbrains text-slate-800">{card.value}</p>
               </CardContent>
             </Card>
           );
@@ -109,7 +109,7 @@ export default function Metricas() {
       <div className="grid grid-cols-2 gap-4">
         {/* Clasificación Distribution */}
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Distribución por Clasificación</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Distribución por Clasificación</CardTitle></CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
@@ -127,7 +127,7 @@ export default function Metricas() {
                   ))}
                 </Pie>
                 <Tooltip />
-                <Legend formatter={(v) => <span className="text-[11px]">{v}</span>} />
+                <Legend formatter={(v) => <span className="text-etiqueta">{v}</span>} />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>
@@ -135,13 +135,13 @@ export default function Metricas() {
 
         {/* Territorio Distribution */}
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Casos por Territorio</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Casos por Territorio</CardTitle></CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={territorioData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 10 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} width={70} />
+                <XAxis type="number" tick={{ fontSize: 13 }} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={70} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#0d9488" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -151,13 +151,13 @@ export default function Metricas() {
 
         {/* Tipología Distribution */}
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Top Tipologías de Consulta</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Top Tipologías de Consulta</CardTitle></CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={tipologiaData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 10 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} width={120} />
+                <XAxis type="number" tick={{ fontSize: 13 }} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={120} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#7c3aed" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -167,7 +167,7 @@ export default function Metricas() {
 
         {/* CSAT by Territorio */}
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">CSAT Promedio por Territorio</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">CSAT Promedio por Territorio</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-2">
               {territorioData.map((t) => {
@@ -177,7 +177,7 @@ export default function Metricas() {
                   : 0;
                 return (
                   <div key={t.name} className="flex items-center gap-3">
-                    <span className="text-[11px] text-slate-600 w-24">{t.name}</span>
+                    <span className="text-etiqueta text-slate-600 w-24">{t.name}</span>
                     <div className="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
@@ -186,7 +186,7 @@ export default function Metricas() {
                         style={{ width: `${(avg / 5) * 100}%` }}
                       />
                     </div>
-                    <span className="text-[11px] font-mono-jetbrains font-medium text-slate-600 w-8 text-right">
+                    <span className="text-etiqueta font-mono-jetbrains font-medium text-slate-600 w-8 text-right">
                       {avg > 0 ? avg.toFixed(1) : "—"}
                     </span>
                   </div>
@@ -199,7 +199,7 @@ export default function Metricas() {
 
       {/* Observability levels summary */}
       <Card>
-        <CardHeader className="pb-2"><CardTitle className="text-sm">Niveles de Observabilidad</CardTitle></CardHeader>
+        <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Niveles de Observabilidad</CardTitle></CardHeader>
         <CardContent>
           <div className="grid grid-cols-5 gap-3">
             {[
@@ -211,8 +211,8 @@ export default function Metricas() {
             ].map((n) => (
               <div key={n.level} className="rounded-lg border border-slate-200 p-3 text-center">
                 <span className={`badge-compact ${n.color} mb-2`}>{n.level}</span>
-                <p className="text-xs text-slate-500 mt-1">{n.desc}</p>
-                <p className="text-sm font-semibold text-slate-700 mt-0.5">{n.value}</p>
+                <p className="text-etiqueta text-slate-500 mt-1">{n.desc}</p>
+                <p className="text-etiqueta-fuerte font-semibold text-slate-700 mt-0.5">{n.value}</p>
               </div>
             ))}
           </div>

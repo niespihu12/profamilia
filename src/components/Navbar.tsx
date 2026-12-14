@@ -41,8 +41,8 @@ export default function Navbar({ onPresentationMode }: { onPresentationMode: () 
               <Heart className="h-4 w-4 fill-white" />
             </div>
             <div>
-              <span className="text-sm font-semibold text-teal-700">Profamilia</span>
-              <span className="ml-1 text-[10px] text-teal-500">Teleconecta</span>
+              <span className="text-etiqueta-fuerte font-semibold text-teal-700">Profamilia</span>
+              <span className="ml-1 text-etiqueta text-teal-500">Teleconecta</span>
             </div>
           </div>
 
@@ -53,7 +53,7 @@ export default function Navbar({ onPresentationMode }: { onPresentationMode: () 
                 <button
                   key={r.path}
                   onClick={() => navigate(r.path)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-etiqueta font-medium transition-colors ${
                     isActive
                       ? "bg-teal-600 text-white shadow-sm"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -71,7 +71,7 @@ export default function Navbar({ onPresentationMode }: { onPresentationMode: () 
                 <button
                   key={s.value}
                   onClick={() => setVelocidad(s.value)}
-                  className={`rounded px-2 py-0.5 text-[11px] font-mono-jetbrains font-medium transition-colors ${
+                  className={`rounded px-2 py-0.5 text-etiqueta font-mono-jetbrains font-medium transition-colors ${
                     velocidad === s.value
                       ? "bg-white text-teal-700 shadow-sm"
                       : "text-slate-500 hover:text-slate-700"
@@ -101,14 +101,14 @@ export default function Navbar({ onPresentationMode }: { onPresentationMode: () 
               </Button>
             </div>
 
-            <span className="flex items-center gap-1 text-xs text-slate-500 font-mono-jetbrains">
+            <span className="flex items-center gap-1 text-etiqueta text-slate-500 font-mono-jetbrains">
               <Clock className="h-3 w-3" />
               {formatBogotaTime(hora)}
             </span>
 
             <button
               onClick={onPresentationMode}
-              className="rounded-md border border-teal-300 bg-teal-50 px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-teal-100 transition-colors"
+              className="rounded-md border border-teal-300 bg-teal-50 px-2.5 py-1 text-etiqueta font-medium text-teal-700 hover:bg-teal-100 transition-colors"
             >
               Tour
             </button>

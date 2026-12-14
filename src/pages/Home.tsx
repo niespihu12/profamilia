@@ -86,7 +86,7 @@ function DonutLegend({ data }: { data: Record<string, number> }) {
   return (
     <div className="space-y-1">
       {Object.entries(data).filter(([, v]) => v > 0).map(([key, value]) => (
-        <div key={key} className="flex items-center gap-2 text-xs">
+        <div key={key} className="flex items-center gap-2 text-etiqueta">
           <div className={`h-2.5 w-2.5 rounded-full ${colors[key] || "bg-slate-300"}`} />
           <span className="text-slate-600 flex-1">{ESTADO_LABELS[key as EstadoCaso] || key}</span>
           <span className="text-slate-400 font-mono-jetbrains">{value}</span>
@@ -123,13 +123,13 @@ export default function Home() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-xl font-bold text-slate-800">Teleorientación Comunitaria</h1>
-          <p className="text-sm text-slate-500">Simulador del proceso de negocio AS-IS → TO-BE</p>
+          <h1 className="text-subtitulo font-bold text-slate-800">Teleorientación Comunitaria</h1>
+          <p className="text-etiqueta-fuerte text-slate-500">Simulador del proceso de negocio AS-IS → TO-BE</p>
         </div>
         {urgenteCount > 0 && (
           <div className="flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-1.5">
             <AlertTriangle className="h-4 w-4 text-red-600" />
-            <span className="text-sm font-medium text-red-700">{urgenteCount} casos urgentes (PEP)</span>
+            <span className="text-etiqueta-fuerte font-medium text-red-700">{urgenteCount} casos urgentes (PEP)</span>
           </div>
         )}
       </motion.div>
@@ -161,10 +161,10 @@ export default function Home() {
                 <div className={`h-3 w-3 rounded-full ${c.dot} ring-2 ring-white`} />
                 <div className={`flex-1 h-0.5 ${i < ESTADOS_ORDEN.length - 1 ? c.line : "bg-transparent"}`} />
               </div>
-              <span className="text-[10px] font-medium text-slate-500 text-center leading-tight">
+              <span className="text-etiqueta font-medium text-slate-500 text-center leading-tight">
                 {ESTADO_LABELS[estado]}
               </span>
-              <span className="text-xs font-bold font-mono-jetbrains text-slate-700">{count}</span>
+              <span className="text-etiqueta font-bold font-mono-jetbrains text-slate-700">{count}</span>
             </div>
           );
         })}
@@ -185,12 +185,12 @@ export default function Home() {
               <Card className="hover:shadow-card-hover transition-shadow">
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-medium text-slate-500">{card.label}</span>
+                    <span className="text-etiqueta font-medium text-slate-500">{card.label}</span>
                     <div className={`flex h-7 w-7 items-center justify-center rounded-md ${card.bg}`}>
                       <Icon className={`h-3.5 w-3.5 ${card.color}`} />
                     </div>
                   </div>
-                  <p className="text-2xl font-bold font-mono-jetbrains text-slate-800">{formatCO(value)}</p>
+                  <p className="text-titulo font-bold font-mono-jetbrains text-slate-800">{formatCO(value)}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -203,21 +203,21 @@ export default function Home() {
         {/* Filters */}
         <div className="w-52 shrink-0 space-y-3">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="text-xs uppercase tracking-wider text-slate-400">Filtros</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="text-etiqueta uppercase tracking-wider text-slate-400">Filtros</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <div className="relative">
                 <Search className="absolute left-2 top-2 h-3.5 w-3.5 text-slate-400" />
                 <Input
                   placeholder="Buscar..."
-                  className="pl-7 h-8 text-xs"
+                  className="pl-7 h-8 text-etiqueta"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
               <div>
-                <label className="text-[10px] text-slate-400 font-medium uppercase">Estado</label>
+                <label className="text-etiqueta text-slate-400 font-medium uppercase">Estado</label>
                 <select
-                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-xs"
+                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-etiqueta"
                   value={filtroEstado}
                   onChange={(e) => setFiltroEstado(e.target.value as EstadoCaso | "todas")}
                 >
@@ -228,9 +228,9 @@ export default function Home() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] text-slate-400 font-medium uppercase">Territorio</label>
+                <label className="text-etiqueta text-slate-400 font-medium uppercase">Territorio</label>
                 <select
-                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-xs"
+                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-etiqueta"
                   value={filtroTerritorio}
                   onChange={(e) => setFiltroTerritorio(e.target.value as Territorio | "todos")}
                 >
@@ -241,9 +241,9 @@ export default function Home() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] text-slate-400 font-medium uppercase">Tipología</label>
+                <label className="text-etiqueta text-slate-400 font-medium uppercase">Tipología</label>
                 <select
-                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-xs"
+                  className="w-full mt-1 rounded-md border border-input bg-transparent px-2 py-1.5 text-etiqueta"
                   value={filtroTipologia}
                   onChange={(e) => setFiltroTipologia(e.target.value as TipologiaConsulta | "todas")}
                 >
@@ -260,14 +260,14 @@ export default function Home() {
                   onChange={(e) => setFiltroUrgente(e.target.checked)}
                   className="rounded border-slate-300"
                 />
-                <span className="text-[11px] text-slate-600">Solo urgentes (PEP)</span>
+                <span className="text-etiqueta text-slate-600">Solo urgentes (PEP)</span>
               </label>
             </CardContent>
           </Card>
 
           {/* Estado Distribution */}
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="text-xs uppercase tracking-wider text-slate-400">Distribución</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="text-etiqueta uppercase tracking-wider text-slate-400">Distribución</CardTitle></CardHeader>
             <CardContent className="flex items-center gap-4">
               <EstadoDonut data={estadoDist} />
               <DonutLegend data={estadoDist} />
@@ -279,7 +279,7 @@ export default function Home() {
         <div className="flex-1 min-w-0">
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between">
-              <CardTitle className="text-xs uppercase tracking-wider text-slate-400">
+              <CardTitle className="text-etiqueta uppercase tracking-wider text-slate-400">
                 Casos Recientes ({casosFiltrados.length})
               </CardTitle>
             </CardHeader>
@@ -303,19 +303,19 @@ export default function Home() {
                       className="cursor-pointer hover:bg-slate-50"
                       onClick={() => navigate(`/caso/${caso.id}`)}
                     >
-                      <TableCell className="font-mono-jetbrains text-xs font-medium text-teal-700">
+                      <TableCell className="font-mono-jetbrains text-etiqueta font-medium text-teal-700">
                         {caso.numeroCaso}
                       </TableCell>
-                      <TableCell className="text-xs">{caso.usuario}</TableCell>
+                      <TableCell className="text-etiqueta">{caso.usuario}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-etiqueta">
                           {caso.tipologiaConsulta.replace(/_/g, " ")}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <span className="text-[11px]">{CLASIFICACION_LABELS[caso.clasificacion]}</span>
+                        <span className="text-etiqueta">{CLASIFICACION_LABELS[caso.clasificacion]}</span>
                       </TableCell>
-                      <TableCell className="text-xs text-slate-500">
+                      <TableCell className="text-etiqueta text-slate-500">
                         <span className="flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
                           {caso.territorio}
@@ -328,11 +328,11 @@ export default function Home() {
                       </TableCell>
                       <TableCell className="text-right">
                         {caso.csat !== null ? (
-                          <span className={`text-xs font-mono-jetbrains font-medium ${caso.csat >= 4.2 ? "text-emerald-600" : caso.csat >= 3 ? "text-amber-600" : "text-red-600"}`}>
+                          <span className={`text-etiqueta font-mono-jetbrains font-medium ${caso.csat >= 4.2 ? "text-emerald-600" : caso.csat >= 3 ? "text-amber-600" : "text-red-600"}`}>
                             {caso.csat.toFixed(1)}
                           </span>
                         ) : (
-                          <span className="text-xs text-slate-300">—</span>
+                          <span className="text-etiqueta text-slate-300">—</span>
                         )}
                       </TableCell>
                     </TableRow>
@@ -346,13 +346,13 @@ export default function Home() {
         {/* Activity Feed */}
         <div className="w-60 shrink-0">
           <Card>
-            <CardHeader className="pb-2"><CardTitle className="text-xs uppercase tracking-wider text-slate-400">Actividad Reciente</CardTitle></CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="text-etiqueta uppercase tracking-wider text-slate-400">Actividad Reciente</CardTitle></CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-slate-100 max-h-[calc(100vh-380px)] overflow-y-auto">
                 {actividad.slice(0, 30).map((a, i) => (
                   <div key={i} className="px-4 py-2">
-                    <p className="text-[11px] text-slate-700 leading-tight">{a.mensaje}</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5 font-mono-jetbrains">
+                    <p className="text-etiqueta text-slate-700 leading-tight">{a.mensaje}</p>
+                    <p className="text-etiqueta text-slate-400 mt-0.5 font-mono-jetbrains">
                       {formatBogotaTime(a.timestamp)}
                     </p>
                   </div>
@@ -364,7 +364,7 @@ export default function Home() {
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="flex items-center gap-6 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs text-slate-500">
+      <div className="flex items-center gap-6 rounded-lg border border-slate-200 bg-white px-4 py-2 text-etiqueta text-slate-500">
         <span className="flex items-center gap-1">
           <Activity className="h-3 w-3" />
           Tick: <span className="font-mono-jetbrains font-medium text-slate-700">{formatCO(tick)}</span>

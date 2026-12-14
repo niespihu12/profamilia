@@ -25,19 +25,19 @@ export default function Pipeline() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-xl font-bold text-slate-800">Pipeline de Casos</h1>
-          <p className="text-sm text-slate-500">Vista por fases del proceso de teleorientación</p>
+          <h1 className="text-subtitulo font-bold text-slate-800">Pipeline de Casos</h1>
+          <p className="text-etiqueta-fuerte text-slate-500">Vista por fases del proceso de teleorientación</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setViewMode("cards")}
-            className={`px-3 py-1 text-xs rounded-md ${viewMode === "cards" ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-600"}`}
+            className={`px-3 py-1 text-etiqueta rounded-md ${viewMode === "cards" ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-600"}`}
           >
             Cards
           </button>
           <button
             onClick={() => setViewMode("list")}
-            className={`px-3 py-1 text-xs rounded-md ${viewMode === "list" ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-600"}`}
+            className={`px-3 py-1 text-etiqueta rounded-md ${viewMode === "list" ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-600"}`}
           >
             Lista
           </button>
@@ -53,7 +53,7 @@ export default function Pipeline() {
             <button
               key={estado}
               onClick={() => setFilterExpand(isActive ? null : estado)}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-etiqueta font-medium transition-colors ${
                 isActive
                   ? "border-teal-300 bg-teal-50 text-teal-700"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
@@ -80,10 +80,10 @@ export default function Pipeline() {
               className="space-y-2"
             >
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-etiqueta font-semibold uppercase tracking-wider text-slate-400">
                   {ESTADO_LABELS[estado]}
                 </span>
-                <span className="text-[10px] font-mono-jetbrains text-slate-400">{casos.length}</span>
+                <span className="text-etiqueta font-mono-jetbrains text-slate-400">{casos.length}</span>
               </div>
 
               <div className={`space-y-2 ${filterExpand ? "grid grid-cols-4 gap-2" : ""}`}>
@@ -97,31 +97,31 @@ export default function Pipeline() {
                   >
                     <CardContent className="p-3 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-jetbrains text-[11px] font-semibold text-teal-700">
+                        <span className="font-mono-jetbrains text-etiqueta font-semibold text-teal-700">
                           {caso.numeroCaso}
                         </span>
-                        <Badge variant="outline" className="text-[9px]">
+                        <Badge variant="outline" className="text-etiqueta">
                           {CLASIFICACION_LABELS[caso.clasificacion].split(" ")[0]}
                         </Badge>
                       </div>
 
-                      <p className="text-xs font-medium text-slate-700">{caso.usuario}</p>
-                      <p className="text-[11px] text-slate-500">{caso.tipologiaConsulta.replace(/_/g, " ")}</p>
+                      <p className="text-etiqueta font-medium text-slate-700">{caso.usuario}</p>
+                      <p className="text-etiqueta text-slate-500">{caso.tipologiaConsulta.replace(/_/g, " ")}</p>
 
-                      <div className="flex items-center gap-1 text-[10px] text-slate-400">
+                      <div className="flex items-center gap-1 text-etiqueta text-slate-400">
                         <MapPin className="h-2.5 w-2.5" />
                         {caso.territorio}
                       </div>
 
                       {caso.teleorientadorAsignado && (
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400">
+                        <div className="flex items-center gap-1 text-etiqueta text-slate-400">
                           <User className="h-2.5 w-2.5" />
                           {caso.teleorientadorAsignado}
                         </div>
                       )}
 
                       {caso.tiempoRespuestaHumano !== null && (
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400">
+                        <div className="flex items-center gap-1 text-etiqueta text-slate-400">
                           <Clock className="h-2.5 w-2.5" />
                           {formatTime(caso.tiempoRespuestaHumano)}
                         </div>
@@ -133,7 +133,7 @@ export default function Pipeline() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-6 text-[10px] text-slate-500 hover:text-slate-700"
+                              className="h-6 text-etiqueta text-slate-500 hover:text-slate-700"
                               onClick={(e) => { e.stopPropagation(); }}
                             >
                               <ArrowLeft className="h-3 w-3" />
@@ -142,7 +142,7 @@ export default function Pipeline() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-6 text-[10px] text-teal-600 hover:text-teal-800 ml-auto"
+                            className="h-6 text-etiqueta text-teal-600 hover:text-teal-800 ml-auto"
                             onClick={(e) => {
                               e.stopPropagation();
                               advanceCaso(caso.id);
@@ -153,7 +153,7 @@ export default function Pipeline() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-6 text-[10px] text-red-500 hover:text-red-700"
+                            className="h-6 text-etiqueta text-red-500 hover:text-red-700"
                             onClick={(e) => {
                               e.stopPropagation();
                               rejectCaso(caso.id);
@@ -166,7 +166,7 @@ export default function Pipeline() {
 
                       {caso.estado === "cierre" && caso.csat !== null && (
                         <div className="pt-1 border-t border-slate-100">
-                          <span className={`text-[10px] font-mono-jetbrains ${caso.csat >= 4.2 ? "text-emerald-600" : "text-amber-600"}`}>
+                          <span className={`text-etiqueta font-mono-jetbrains ${caso.csat >= 4.2 ? "text-emerald-600" : "text-amber-600"}`}>
                             CSAT: {caso.csat.toFixed(1)}
                           </span>
                         </div>
