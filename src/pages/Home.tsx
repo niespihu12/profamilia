@@ -89,7 +89,7 @@ function DonutLegend({ data }: { data: Record<string, number> }) {
         <div key={key} className="flex items-center gap-2 text-etiqueta">
           <div className={`h-2.5 w-2.5 rounded-full ${colors[key] || "bg-slate-300"}`} />
           <span className="text-slate-600 flex-1">{ESTADO_LABELS[key as EstadoCaso] || key}</span>
-          <span className="text-slate-400 font-mono-jetbrains">{value}</span>
+          <span className="text-slate-400 cifra">{value}</span>
         </div>
       ))}
     </div>
@@ -164,7 +164,7 @@ export default function Home() {
               <span className="text-etiqueta font-medium text-slate-500 text-center leading-tight">
                 {ESTADO_LABELS[estado]}
               </span>
-              <span className="text-etiqueta font-bold font-mono-jetbrains text-slate-700">{count}</span>
+              <span className="text-etiqueta font-bold cifra text-slate-700">{count}</span>
             </div>
           );
         })}
@@ -190,7 +190,7 @@ export default function Home() {
                       <Icon className={`h-3.5 w-3.5 ${card.color}`} />
                     </div>
                   </div>
-                  <p className="text-titulo font-bold font-mono-jetbrains text-slate-800">{formatCO(value)}</p>
+                  <p className="text-titulo font-bold cifra text-slate-800">{formatCO(value)}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -303,7 +303,7 @@ export default function Home() {
                       className="cursor-pointer hover:bg-slate-50"
                       onClick={() => navigate(`/caso/${caso.id}`)}
                     >
-                      <TableCell className="font-mono-jetbrains text-etiqueta font-medium text-teal-700">
+                      <TableCell className="cifra text-etiqueta font-medium text-teal-700">
                         {caso.numeroCaso}
                       </TableCell>
                       <TableCell className="text-etiqueta">{caso.usuario}</TableCell>
@@ -328,7 +328,7 @@ export default function Home() {
                       </TableCell>
                       <TableCell className="text-right">
                         {caso.csat !== null ? (
-                          <span className={`text-etiqueta font-mono-jetbrains font-medium ${caso.csat >= 4.2 ? "text-emerald-600" : caso.csat >= 3 ? "text-amber-600" : "text-red-600"}`}>
+                          <span className={`text-etiqueta cifra font-medium ${caso.csat >= 4.2 ? "text-emerald-600" : caso.csat >= 3 ? "text-amber-600" : "text-red-600"}`}>
                             {caso.csat.toFixed(1)}
                           </span>
                         ) : (
@@ -352,7 +352,7 @@ export default function Home() {
                 {actividad.slice(0, 30).map((a, i) => (
                   <div key={i} className="px-4 py-2">
                     <p className="text-etiqueta text-slate-700 leading-tight">{a.mensaje}</p>
-                    <p className="text-etiqueta text-slate-400 mt-0.5 font-mono-jetbrains">
+                    <p className="text-etiqueta text-slate-400 mt-0.5 cifra">
                       {formatBogotaTime(a.timestamp)}
                     </p>
                   </div>
@@ -367,19 +367,19 @@ export default function Home() {
       <div className="flex items-center gap-6 rounded-lg border border-slate-200 bg-white px-4 py-2 text-etiqueta text-slate-500">
         <span className="flex items-center gap-1">
           <Activity className="h-3 w-3" />
-          Tick: <span className="font-mono-jetbrains font-medium text-slate-700">{formatCO(tick)}</span>
+          Tick: <span className="cifra font-medium text-slate-700">{formatCO(tick)}</span>
         </span>
         <span className="flex items-center gap-1">
           <Clock className="h-3 w-3" />
-          Velocidad: <span className="font-mono-jetbrains font-medium text-slate-700">{velocidad}x</span>
+          Velocidad: <span className="cifra font-medium text-slate-700">{velocidad}x</span>
         </span>
         <span className="flex items-center gap-1">
           <TrendingUp className="h-3 w-3" />
-          Casos activos: <span className="font-mono-jetbrains font-medium text-slate-700">{formatCO(kpis.total - kpis.cierre)}</span>
+          Casos activos: <span className="cifra font-medium text-slate-700">{formatCO(kpis.total - kpis.cierre)}</span>
         </span>
         <span className="flex items-center gap-1">
           <FileCheck className="h-3 w-3" />
-          Cerrados: <span className="font-mono-jetbrains font-medium text-emerald-600">{formatCO(kpis.cierre)}</span>
+          Cerrados: <span className="cifra font-medium text-emerald-600">{formatCO(kpis.cierre)}</span>
         </span>
         <span className={`flex items-center gap-1 ml-auto ${running ? "text-teal-600" : "text-slate-400"}`}>
           <span className={`h-2 w-2 rounded-full ${running ? "bg-teal-500 animate-pulse-soft" : "bg-slate-300"}`} />

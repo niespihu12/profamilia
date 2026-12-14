@@ -164,15 +164,15 @@ export default function Sistemas() {
                   <div className="grid grid-cols-3 gap-4 mb-4">
                     <div className="rounded-lg bg-slate-50 p-3">
                       <p className="text-etiqueta text-slate-400 uppercase">Latencia</p>
-                      <p className="text-subtitulo font-bold font-mono-jetbrains text-slate-700">{sys.latencia}ms</p>
+                      <p className="text-subtitulo font-bold cifra text-slate-700">{sys.latencia}ms</p>
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3">
                       <p className="text-etiqueta text-slate-400 uppercase">Uptime</p>
-                      <p className="text-subtitulo font-bold font-mono-jetbrains text-emerald-600">{sys.uptime}</p>
+                      <p className="text-subtitulo font-bold cifra text-emerald-600">{sys.uptime}</p>
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3">
                       <p className="text-etiqueta text-slate-400 uppercase">Métrica</p>
-                      <p className="text-etiqueta-fuerte font-bold font-mono-jetbrains text-teal-600">{sys.metrica}</p>
+                      <p className="text-etiqueta-fuerte font-bold cifra text-teal-600">{sys.metrica}</p>
                     </div>
                   </div>
 
@@ -181,19 +181,19 @@ export default function Sistemas() {
                     <h4 className="text-etiqueta font-medium text-slate-500 mb-2">Métricas de operación</h4>
                     <div className="grid grid-cols-4 gap-3">
                       <div className="text-center">
-                        <p className="text-subtitulo font-bold font-mono-jetbrains text-slate-700">{kpis.total}</p>
+                        <p className="text-subtitulo font-bold cifra text-slate-700">{kpis.total}</p>
                         <p className="text-etiqueta text-slate-400">Casos totales</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-subtitulo font-bold font-mono-jetbrains text-teal-600">{kpis.atencion_ia}</p>
+                        <p className="text-subtitulo font-bold cifra text-teal-600">{kpis.atencion_ia}</p>
                         <p className="text-etiqueta text-slate-400">Atención IA</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-subtitulo font-bold font-mono-jetbrains text-amber-600">{kpis.escalamiento_humano}</p>
+                        <p className="text-subtitulo font-bold cifra text-amber-600">{kpis.escalamiento_humano}</p>
                         <p className="text-etiqueta text-slate-400">Escalados</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-subtitulo font-bold font-mono-jetbrains text-emerald-600">{kpis.cierre}</p>
+                        <p className="text-subtitulo font-bold cifra text-emerald-600">{kpis.cierre}</p>
                         <p className="text-etiqueta text-slate-400">Cerrados</p>
                       </div>
                     </div>
@@ -210,7 +210,7 @@ export default function Sistemas() {
                         <div className={`h-2 w-2 rounded-full ${s.status === "online" ? "bg-emerald-500" : s.status === "degraded" ? "bg-amber-500" : "bg-red-500"}`} />
                         <span className="text-etiqueta text-slate-600">{s.name}</span>
                       </div>
-                      <span className="text-etiqueta font-mono-jetbrains text-slate-400">{s.latencia}ms</span>
+                      <span className="text-etiqueta cifra text-slate-400">{s.latencia}ms</span>
                     </div>
                   ))}
                 </CardContent>

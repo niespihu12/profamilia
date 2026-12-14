@@ -204,7 +204,7 @@ export default function Ontologia() {
                     <ArrowRight className="h-4 w-4 text-slate-300 mx-auto" />
                     <div className="flex items-center gap-2">
                       <span className="text-etiqueta italic text-slate-500">{rel.label}</span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-etiqueta font-mono-jetbrains text-slate-500">{rel.type}</span>
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-etiqueta cifra text-slate-500">{rel.type}</span>
                     </div>
                   </div>
                 ))}
@@ -313,7 +313,7 @@ export default function Ontologia() {
                       <span className="text-etiqueta-fuerte font-semibold text-slate-700">
                         {CLASIFICACION_LABELS[item.key]}
                       </span>
-                      <span className="text-etiqueta text-slate-500 font-mono-jetbrains">{item.route}</span>
+                      <span className="text-etiqueta text-slate-500 cifra">{item.route}</span>
                     </div>
                     <p className="text-etiqueta text-slate-500 mt-1">{item.desc}</p>
                   </div>
@@ -374,7 +374,7 @@ export default function Ontologia() {
                       "Reportes manuales para Fondo Mundial (semanas)",
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-2 rounded border border-red-100 bg-red-50 px-3 py-2">
-                        <span className="text-etiqueta font-bold text-red-400 font-mono-jetbrains">0{i + 1}</span>
+                        <span className="text-etiqueta font-bold text-red-400 cifra">0{i + 1}</span>
                         <span className="text-etiqueta text-red-700">{item}</span>
                       </div>
                     ))}
@@ -398,7 +398,7 @@ export default function Ontologia() {
                       "Dashboards + exportación automática (minutos)",
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-2 rounded border border-emerald-100 bg-emerald-50 px-3 py-2">
-                        <span className="text-etiqueta font-bold text-emerald-400 font-mono-jetbrains">0{i + 1}</span>
+                        <span className="text-etiqueta font-bold text-emerald-400 cifra">0{i + 1}</span>
                         <span className="text-etiqueta text-emerald-700">{item}</span>
                       </div>
                     ))}
@@ -419,7 +419,7 @@ export default function Ontologia() {
                     { label: "Sostenibilidad", value: "Costo no crece lineal con demanda" },
                   ].map((r) => (
                     <div key={r.label} className="text-center">
-                      <p className="text-subtitulo font-bold font-mono-jetbrains text-teal-600">{r.value}</p>
+                      <p className="text-subtitulo font-bold cifra text-teal-600">{r.value}</p>
                       <p className="text-etiqueta text-teal-500">{r.label}</p>
                     </div>
                   ))}

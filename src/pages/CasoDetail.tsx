@@ -51,7 +51,7 @@ export default function CasoDetail() {
           </Button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-subtitulo font-bold font-mono-jetbrains text-slate-800">{caso.numeroCaso}</h1>
+              <h1 className="text-subtitulo font-bold cifra text-slate-800">{caso.numeroCaso}</h1>
               <span className={`badge-compact ${semaforoColor}`}>
                 {caso.semaforo === "verde" ? "Al día" : caso.semaforo === "amarillo" ? "Pendiente" : "Vencido"}
               </span>
@@ -97,7 +97,7 @@ export default function CasoDetail() {
                 <Phone className="h-4 w-4 text-slate-400" />
                 <div>
                   <p className="text-etiqueta text-slate-400">Teléfono</p>
-                  <p className="text-etiqueta-fuerte font-medium font-mono-jetbrains text-slate-700">{caso.telefono}</p>
+                  <p className="text-etiqueta-fuerte font-medium cifra text-slate-700">{caso.telefono}</p>
                 </div>
               </CardContent>
             </Card>
@@ -115,7 +115,7 @@ export default function CasoDetail() {
                 <Clock className="h-4 w-4 text-slate-400" />
                 <div>
                   <p className="text-etiqueta text-slate-400">T. Respuesta Bot</p>
-                  <p className="text-etiqueta-fuerte font-medium font-mono-jetbrains text-slate-700">{formatTime(caso.tiempoRespuestaBot)}</p>
+                  <p className="text-etiqueta-fuerte font-medium cifra text-slate-700">{formatTime(caso.tiempoRespuestaBot)}</p>
                 </div>
               </CardContent>
             </Card>
@@ -194,7 +194,7 @@ export default function CasoDetail() {
                       style={{ width: `${caso.scoreRAG * 100}%` }}
                     />
                   </div>
-                  <span className="text-etiqueta font-mono-jetbrains font-medium text-slate-600">
+                  <span className="text-etiqueta cifra font-medium text-slate-600">
                     {(caso.scoreRAG * 100).toFixed(0)}%
                   </span>
                 </div>
@@ -246,13 +246,13 @@ export default function CasoDetail() {
               {caso.tiempoRespuestaHumano !== null && (
                 <div>
                   <p className="text-etiqueta text-slate-400 uppercase">Tiempo resp. humano</p>
-                  <p className="text-etiqueta-fuerte font-mono-jetbrains font-medium text-slate-700">{formatTime(caso.tiempoRespuestaHumano)}</p>
+                  <p className="text-etiqueta-fuerte cifra font-medium text-slate-700">{formatTime(caso.tiempoRespuestaHumano)}</p>
                 </div>
               )}
               {caso.csat !== null && (
                 <div className="rounded-lg bg-emerald-50 p-2 border border-emerald-100">
                   <p className="text-etiqueta text-emerald-500">CSAT</p>
-                  <p className="text-subtitulo font-bold font-mono-jetbrains text-emerald-700">{caso.csat.toFixed(1)} / 5.0</p>
+                  <p className="text-subtitulo font-bold cifra text-emerald-700">{caso.csat.toFixed(1)} / 5.0</p>
                 </div>
               )}
             </CardContent>
@@ -278,7 +278,7 @@ export default function CasoDetail() {
                     <span className={`text-etiqueta ${item.active ? "text-slate-700 font-medium" : "text-slate-400"}`}>
                       {item.label}
                     </span>
-                    <span className="text-etiqueta text-slate-400 ml-auto font-mono-jetbrains">
+                    <span className="text-etiqueta text-slate-400 ml-auto cifra">
                       {formatBogotaTime(item.time)}
                     </span>
                   </div>
