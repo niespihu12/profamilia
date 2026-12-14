@@ -141,11 +141,11 @@ export default function Metricas() {
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Casos por Territorio</CardTitle></CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={260}>
               <BarChart data={territorioData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 13 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={100} />
+                <YAxis dataKey="name" type="category" interval={0} tick={{ fontSize: 13 }} width={100} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#0d9488" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -157,11 +157,11 @@ export default function Metricas() {
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-etiqueta-fuerte">Top Tipologías de Consulta</CardTitle></CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={260}>
               <BarChart data={tipologiaData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 13 }} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 13 }} width={160} />
+                <YAxis dataKey="name" type="category" interval={0} tick={{ fontSize: 13 }} width={160} />
                 <Tooltip />
                 <Bar dataKey="value" fill="#7c3aed" radius={[0, 4, 4, 0]} />
               </BarChart>
